@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Admin Agent - Intelligent Business Dashboard</title>
+  <!-- Google Fonts: Outfit for premium modern tech look -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome for sleek dashboard icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-robot"></i>
+        </div>
+        <div class="brand-text">
+          <h2>AI Admin</h2>
+          <span>Enterprise v1.2</span>
+        </div>
+      </div>
+      <nav class="sidebar-menu">
+        <a href="#" class="menu-item active" data-tab="dashboard">
+          <i class="fa-solid fa-chart-pie"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="menu-item" data-tab="chat">
+          <i class="fa-solid fa-comments"></i>
+          <span>Live Chat Agent</span>
+        </a>
+        <a href="#" class="menu-item" data-tab="knowledge">
+          <i class="fa-solid fa-brain"></i>
+          <span>Knowledge Base</span>
+        </a>
+        <a href="#" class="menu-item" data-tab="settings">
+          <i class="fa-solid fa-sliders"></i>
+          <span>Configuration</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="status-indicator">
+          <span class="pulse-dot"></span>
+          <span>Agent Status: Active</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Top header bar -->
+      <header class="content-header">
+        <div class="header-title">
+          <h1 id="tab-title">Operational Overview</h1>
+          <p id="tab-subtitle">Real-time statistics of your automated customer support agent.</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-secondary" onclick="resetDemo()">
+            <i class="fa-solid fa-rotate-left"></i> Reset Demo Data
+          </button>
+        </div>
+      </header>
+
+      <!-- TAB 1: Dashboard Panel -->
+      <div class="tab-panel active" id="tab-dashboard">
+        <!-- Stat Cards Grid -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon icon-blue"><i class="fa-solid fa-message"></i></div>
+            <div class="stat-info">
+              <h3>Total Chats</h3>
+              <p class="stat-value">1,482</p>
+              <span class="stat-trend trend-up"><i class="fa-solid fa-arrow-up"></i> +12% this week</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon icon-green"><i class="fa-solid fa-bolt"></i></div>
+            <div class="stat-info">
+              <h3>Avg Response Time</h3>
+              <p class="stat-value">1.8s</p>
+              <span class="stat-trend trend-up"><i class="fa-solid fa-arrow-up"></i> 94% faster than human</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon icon-purple"><i class="fa-solid fa-circle-check"></i></div>
+            <div class="stat-info">
+              <h3>Resolution Rate</h3>
+              <p class="stat-value">98.4%</p>
+              <span class="stat-trend trend-up"><i class="fa-solid fa-arrow-up"></i> +0.6% improvement</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon icon-yellow"><i class="fa-solid fa-piggy-bank"></i></div>
+            <div class="stat-info">
+              <h3>Cost Saved</h3>
+              <p class="stat-value">$1,850</p>
+              <span class="stat-trend trend-up"><i class="fa-solid fa-arrow-up"></i> 82% cost reduction</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard Charts / Visuals Section -->
+        <div class="dashboard-details">
+          <div class="chart-box">
+            <div class="box-header">
+              <h2>Weekly Chat Distribution</h2>
+              <span>Automated vs Human Escalated</span>
+            </div>
+            <!-- Custom Styled SVG Chart representing chat data -->
+            <div class="svg-chart-container">
+              <svg viewBox="0 0 500 200" class="svg-chart">
+                <defs>
+                  <linearGradient id="chart-grad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="var(--accent-primary)" stop-opacity="0.4"/>
+                    <stop offset="100%" stop-color="var(--accent-primary)" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <!-- Chart grid lines -->
+                <line x1="40" y1="20" x2="480" y2="20" stroke="rgba(255,255,255,0.05)" />
+                <line x1="40" y1="70" x2="480" y2="70" stroke="rgba(255,255,255,0.05)" />
+                <line x1="40" y1="120" x2="480" y2="120" stroke="rgba(255,255,255,0.05)" />
+                <line x1="40" y1="170" x2="480" y2="170" stroke="rgba(255,255,255,0.1)" />
+                
+                <!-- Chart area & line -->
+                <path d="M 40 170 Q 110 90 180 120 T 320 60 T 480 40 L 480 170 Z" fill="url(#chart-grad)" />
+                <path d="M 40 170 Q 110 90 180 120 T 320 60 T 480 40" fill="none" stroke="var(--accent-primary)" stroke-width="3" stroke-linecap="round" />
+                
+                <!-- Chart data points -->
+                <circle cx="110" cy="125" r="5" fill="var(--accent-primary)" />
+                <circle cx="180" cy="120" r="5" fill="var(--accent-primary)" />
+                <circle cx="250" cy="85" r="5" fill="var(--accent-primary)" />
+                <circle cx="320" cy="60" r="5" fill="var(--accent-primary)" />
+                <circle cx="400" cy="45" r="5" fill="var(--accent-primary)" />
+                
+                <!-- Chart labels -->
+                <text x="40" y="190" fill="rgba(255,255,255,0.4)" font-size="10">Mon</text>
+                <text x="110" y="190" fill="rgba(255,255,255,0.4)" font-size="10">Tue</text>
+                <text x="180" y="190" fill="rgba(255,255,255,0.4)" font-size="10">Wed</text>
+                <text x="250" y="190" fill="rgba(255,255,255,0.4)" font-size="10">Thu</text>
+                <text x="320" y="190" fill="rgba(255,255,255,0.4)" font-size="10">Fri</text>
+                <text x="400" y="190" fill="rgba(255,255,255,0.4)" font-size="10">Sat</text>
+                <text x="460" y="190" fill="rgba(255,255,255,0.4)" font-size="10">Sun</text>
+              </svg>
+            </div>
+          </div>
+          
+          <div class="activity-box">
+            <div class="box-header">
+              <h2>Recent Agent Decisions</h2>
+              <span>Automatic logs</span>
+            </div>
+            <div class="logs-list" id="logs-container">
+              <!-- Logs dynamically generated here -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Client Pain Points & ROI Section (R3) -->
+        <div class="pain-points-section">
+          <div class="box-header">
+            <h2>Client Pain Points & ROI</h2>
+            <span>Why businesses automate customer support with AI</span>
+          </div>
+          <div class="pain-points-grid">
+            <div class="pain-card">
+              <div class="pain-icon"><i class="fa-solid fa-hourglass-half"></i></div>
+              <div class="pain-info" style="flex-grow: 1;">
+                <h4>Slow Response Time</h4>
+                <p class="pain-stat">80% Customer Drop-off</p>
+                <div class="pain-progress-bar">
+                  <div class="pain-progress-fill" style="width: 80%; background-color: var(--accent-danger);"></div>
+                </div>
+                <p class="pain-desc">80% of customers leave if not answered within 5 minutes of their inquiry.</p>
+              </div>
+            </div>
+            <div class="pain-card">
+              <div class="pain-icon"><i class="fa-solid fa-chart-line"></i></div>
+              <div class="pain-info" style="flex-grow: 1;">
+                <h4>High Operational Cost</h4>
+                <p class="pain-stat">82% Cost Saved</p>
+                <div class="pain-progress-bar">
+                  <div class="pain-progress-fill" style="width: 82%; background-color: var(--accent-success);"></div>
+                </div>
+                <p class="pain-desc">AI agents resolve queries instantly, reducing support costs by up to 82%.</p>
+              </div>
+            </div>
+            <div class="pain-card">
+              <div class="pain-icon"><i class="fa-solid fa-clock"></i></div>
+              <div class="pain-info" style="flex-grow: 1;">
+                <h4>Limited Business Hours</h4>
+                <p class="pain-stat">24/7 Coverage</p>
+                <div class="pain-progress-bar">
+                  <div class="pain-progress-fill" style="width: 100%; background-color: var(--accent-purple);"></div>
+                </div>
+                <p class="pain-desc">Capture late-night sales and answer queries instantly around the clock, 365 days a year.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Live Chat Panel -->
+      <div class="tab-panel" id="tab-chat">
+        <div class="chat-container">
+          <div class="chat-header">
+            <div class="chat-agent-info">
+              <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=100&auto=format&fit=crop&q=80" alt="AI Agent Avatar" class="agent-avatar">
+              <div>
+                <h2>AI Sales Representative</h2>
+                <span class="online-indicator"><i class="fa-solid fa-circle"></i> Online & Listening</span>
+              </div>
+            </div>
+            <div class="chat-agent-actions">
+              <span class="badge badge-pulse">Demo Sandbox</span>
+            </div>
+          </div>
+          
+          <div class="chat-messages" id="chat-messages-box">
+            <!-- Messages dynamically generated here -->
+            <div class="msg message-bot">
+              <div class="msg-avatar"><i class="fa-solid fa-robot"></i></div>
+              <div class="msg-content">
+                <p>Hello! I am your AI Business Representative. I've synced with your business knowledge base and I'm ready to answer customer inquiries.
+                <br><br>
+                💡 <em>Try asking me something like: "Where is the store located?", "How much is the Cotton Tee?", or "What is your shipping policy?".
+                <br>
+                (These answers are dynamically pulled from the <strong>Knowledge Base</strong> tab. You can edit the information there, save it, and chat with me again!)</em></p>
+                <span class="msg-time">Just now</span>
+              </div>
+            </div>
+          </div>
+          
+          <form class="chat-input-area" id="chat-form">
+            <input type="text" id="chat-input" placeholder="Type a query to test the AI Agent response..." autocomplete="off">
+            <button type="submit" class="btn btn-primary">
+              <i class="fa-solid fa-paper-plane"></i> Send
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- TAB 3: Knowledge Base Panel -->
+      <div class="tab-panel" id="tab-knowledge">
+        <div class="knowledge-container">
+          <div class="knowledge-header-box">
+            <div class="info-alert">
+              <i class="fa-solid fa-circle-info"></i>
+              <p><strong>💡 How it works:</strong> The business information you edit below is dynamically injected as context into the AI Agent. Edit the details, click save, and test the responses in the Live Chat tab!</p>
+            </div>
+          </div>
+          
+          <div class="knowledge-grid">
+            <div class="knowledge-card">
+              <div class="card-header">
+                <i class="fa-solid fa-location-dot"></i>
+                <h2>Location & Hours</h2>
+              </div>
+              <div class="card-body">
+                <textarea id="kb-location" rows="4">Our retail flagship store is located at 120 Tech Boulevard, Suite 400, San Francisco, CA. 
+We are open daily from Monday to Sunday, 9:00 AM to 9:00 PM EST.</textarea>
+              </div>
+            </div>
+            
+            <div class="knowledge-card">
+              <div class="card-header">
+                <i class="fa-solid fa-tags"></i>
+                <h2>Products & Pricing</h2>
+              </div>
+              <div class="card-body">
+                <textarea id="kb-pricing" rows="4">Our core product line includes:
+- Premium Cotton Tee: $29.99 per unit
+- Slim-Fit Denim Jeans: $79.99 per unit
+- Classic Leather Sneakers: $120.00 per pair</textarea>
+              </div>
+            </div>
+            
+            <div class="knowledge-card">
+              <div class="card-header">
+                <i class="fa-solid fa-truck-fast"></i>
+                <h2>Shipping & Delivery</h2>
+              </div>
+              <div class="card-body">
+                <textarea id="kb-shipping" rows="4">Standard domestic shipping is $4.99 (Free on orders over $75.00). 
+International shipping is available at a flat rate of $19.99, taking 5-7 business days.</textarea>
+              </div>
+            </div>
+            
+            <div class="knowledge-card">
+              <div class="card-header">
+                <i class="fa-solid fa-rotate-left"></i>
+                <h2>Refunds & Returns</h2>
+              </div>
+              <div class="card-body">
+                <textarea id="kb-returns" rows="4">We offer a 30-day hassle-free return and exchange policy. Items must be unworn, unwashed, and in their original packaging with tags intact.</textarea>
+              </div>
+            </div>
+          </div>
+          
+          <div class="knowledge-actions">
+            <button class="btn btn-primary" onclick="saveKnowledgeBase()">
+              <i class="fa-solid fa-floppy-disk"></i> Save & Sync Knowledge Base
+            </button>
+            <span class="sync-status" id="sync-indicator"><i class="fa-solid fa-circle-check"></i> System synced & ready</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: Configuration Settings Panel -->
+      <div class="tab-panel" id="tab-settings">
+        <div class="settings-container">
+          <div class="settings-card">
+            <h2>System Configurations</h2>
+            <p>Control the AI Agent behavioral parameters and integrations.</p>
+            
+            <div class="settings-form">
+              <div class="form-group">
+                <label for="agent-temp">Creativity Temperature (0.0 = Precise, 1.0 = Creative)</label>
+                <div class="slider-group">
+                  <input type="range" id="agent-temp" min="0" max="1" step="0.1" value="0.3">
+                  <span id="temp-val">0.3</span>
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label for="agent-language">Primary Operating Language</label>
+                <select id="agent-language">
+                  <option value="english">English (Global) - Default</option>
+                  <option value="lao">Lao</option>
+                  <option value="thai">Thai</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label for="api-key-input">External API Key (Optional - for real OpenAI/Gemini integration)</label>
+                <input type="password" id="api-key-input" placeholder="sk-proj-xxxxxxxxxxxxxxxxxxxxxxxx" class="input-field">
+                <small class="form-help">If empty, the sandbox will run on a high-fidelity local regular-expression matching simulation engine.</small>
+              </div>
+              
+              <div class="form-group checkbox-group">
+                <input type="checkbox" id="auto-human-escalate" checked>
+                <label for="auto-human-escalate">Auto-escalate complex queries to human admin after 2 failures</label>
+              </div>
+              
+              <button class="btn btn-primary" onclick="saveSettings()">
+                <i class="fa-solid fa-floppy-disk"></i> Apply Configurations
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
